@@ -30,7 +30,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.rememberSaveable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -72,8 +73,9 @@ private fun PasswordToolsApp() {
 @Composable
 private fun PasswordToolsScreen(selectedAccent: Int, onAccentSelected: (Int) -> Unit) {
     var passwordLength by rememberSaveable { mutableIntStateOf(18) }
-    var generatedPassword by rememberSaveable { mutableStateOf("") }
-    var passwordToCheck by rememberSaveable { mutableStateOf("") }
+    // Password values stay in composition memory and are not written to saved instance state.
+    var generatedPassword by remember { mutableStateOf("") }
+    var passwordToCheck by remember { mutableStateOf("") }
 
     Column(
         modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 28.dp),
