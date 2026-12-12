@@ -1,64 +1,56 @@
-"Status" (https://img.shields.io/badge/Status-Planning-blue?style=flat)
-"Platform" (https://img.shields.io/badge/Platform-Android-green?style=flat)
-"Language" (https://img.shields.io/badge/Language-Kotlin-purple?style=flat)
-"UI" (https://img.shields.io/badge/UI-Jetpack_Compose-orange?style=flat)
-"Mode" (https://img.shields.io/badge/Mode-Offline--First-lightgrey?style=flat)
+# UAS-Android
 
-Overview
+![Status](https://img.shields.io/badge/Status-Foundation--In--Progress-blue?style=flat)
+![Platform](https://img.shields.io/badge/Platform-Android-green?style=flat)
+![Language](https://img.shields.io/badge/Language-Kotlin-purple?style=flat)
+![UI](https://img.shields.io/badge/UI-Jetpack_Compose-orange?style=flat)
+![Operation](https://img.shields.io/badge/Operation-Offline--First-lightgrey?style=flat)
+![License](https://img.shields.io/badge/License-TBD-lightgrey?style=flat)
 
-An offline-first Android application focused on privacy, simplicity, and local data management.
+## Overview
 
-The project aims to provide practical password utilities through a lightweight and easy-to-use Android interface.
+An offline-first Android application focused on privacy, simplicity, and local password utilities.
 
-Initial Features
+## Initial Features
 
-- Password Generator – Generate strong and customizable passwords.
-- Password Strength Checker – Evaluate password strength.
-- Offline-First Operation – Designed to work without an internet connection.
-- Local-Only Approach – No external API dependency.
+- **Password Generator** — Generate passwords locally using `SecureRandom`.
+- **Password Strength Checker** — Provide a simple local heuristic estimate.
+- **Accent Color Selection** — Choose from a built-in palette to personalize the interface.
+- **Offline-First Operation** — No network permission or external API is required by the initial app.
+- **No Password Vault** — The initial version does not persist entered or generated passwords.
 
-Technology Stack
+## Technology Stack
 
 - Kotlin
 - Jetpack Compose
 - Android SDK
+- Gradle Kotlin DSL
 
-Privacy & Security
+## Privacy & Security
 
-Privacy and security are core design principles.
+- Password generation and evaluation run locally.
+- No cloud dependency or external API.
+- No password persistence in the initial version.
+- Strength feedback is heuristic and is not a security guarantee.
+- Security requirements must be reviewed before sensitive-data storage is introduced.
 
-- Offline-first architecture.
-- No cloud dependency.
-- No external API dependency in the initial scope.
-- No real password storage in the initial version.
-- Security requirements will be defined before introducing sensitive-data storage.
+## Project Status
 
-Project Scope
+**Foundation implementation — not yet build-verified.**
 
-The initial version focuses on two functions:
+The initial Android project structure and first UI draft are on the feature branch. Build and device verification remain pending.
 
-1. Password generation.
-2. Password strength evaluation.
-
-Additional functionality may be considered after the initial scope has been implemented and verified.
-
-Project Status
-
-Planning — Specification Under Review
-
-Implementation has not yet been verified.
-
-Development Principles
+## Development Principles
 
 - Keep the initial scope small.
 - Prefer local processing.
 - Minimize external dependencies.
-- Prioritize privacy and security.
-- Verify each development stage before moving forward.
+- Verify each stage before merging.
+- Do not merge this feature branch into `main` without review.
 
-License
+## License
 
-License: To be determined.
+To be determined.
 
 ---
 
