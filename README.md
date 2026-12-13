@@ -1,9 +1,3 @@
-"Status" (https://img.shields.io/badge/Status-Planning-blue?style=flat)
-"Platform" (https://img.shields.io/badge/Platform-Android-green?style=flat)
-"Language" (https://img.shields.io/badge/Language-Kotlin-purple?style=flat)
-"UI" (https://img.shields.io/badge/UI-Jetpack_Compose-orange?style=flat)
-"Mode" (https://img.shields.io/badge/Mode-Offline--First-lightgrey?style=flat)
-
 Overview
 
 An offline-first Android application focused on privacy, simplicity, and local data management.
@@ -55,6 +49,14 @@ Development Principles
 - Minimize external dependencies.
 - Prioritize privacy and security.
 - Verify each development stage before moving forward.
+
+
+ Projects & Technologies
+
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/grfzx0-star/grfzx0-star) [![Python AI](https://img.shields.io/badge/Python_AI-D97706?style=flat-square&logo=python&logoColor=white)](https://github.com/grfzx0-star/05_Pydantic_AI) [![Color Instagram](https://img.shields.io/badge/Color_Instagram-E1306C?style=flat-square&logo=googlechrome&logoColor=white)](https://github.com/grfzx0-star/color-instagram)
+
+[![COLORText](https://img.shields.io/badge/COLORText-16A085?style=flat-square&logo=tesseract&logoColor=white)](https://github.com/grfzx0-star/COLORText) [![UAS Android](https://img.shields.io/badge/UAS_Android-3DDC84?style=flat-square&logo=android&logoColor=white)](https://github.com/grfzx0-star/UAS-Android) [![DriverMasterPro](https://img.shields.io/badge/DriverMasterPro-0078D4?style=flat-square&logo=dotnet&logoColor=white)](https://github.com/grfzx0-star/DriverMasterPro)
+
 
 License
 
