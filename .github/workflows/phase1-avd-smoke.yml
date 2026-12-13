@@ -121,7 +121,7 @@ jobs:
                 raise AssertionError("Generate password control not found after slider interaction")
             tap(generate)
             nodes = ui()
-            generated = [v for v in text_values(nodes) if re.fullmatch(r"[A-Za-z0-9!@#%+=?]{%d}" % lengths[0], v)]
+            generated = [v for v in text_values(nodes) if re.fullmatch(rf"[A-Za-z0-9!@#%+=?]{{{lengths[0]}}}", v)]
             if not generated:
                 raise AssertionError("Generated password missing or has an unexpected length")
             print(f"PASS: generated password length = {lengths[0]} (value intentionally not logged)")
@@ -145,7 +145,7 @@ jobs:
             adb logcat -d -t 5000 > artifacts/logcat.txt
             adb shell screencap -p /sdcard/uas-phase1-screen.png
             adb pull /sdcard/uas-phase1-screen.png artifacts/uas-phase1-screen.png
-            if grep -E "FATAL EXCEPTION|ANR in com\\.uas\\.android" artifacts/logcat.txt; then
+            if grep -E "FATAL EXCEPTION|ANR in com.uas.android" artifacts/logcat.txt; then
               echo "FAIL: crash or ANR marker found in logcat"
               TEST_STATUS=1
             fi
