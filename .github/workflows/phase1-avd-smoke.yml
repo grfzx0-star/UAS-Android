@@ -6,7 +6,7 @@ on:
       - test/phase1-avd-smoke
   pull_request:
     branches:
-      - main
+      - feat/initial-android-foundation
   workflow_dispatch:
 
 permissions:
