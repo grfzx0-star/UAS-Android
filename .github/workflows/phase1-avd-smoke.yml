@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - test/phase1-avd-smoke
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
