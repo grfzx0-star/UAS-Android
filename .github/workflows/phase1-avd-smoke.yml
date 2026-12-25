@@ -49,6 +49,18 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      - name: Verify KVM availability
+        run: |
+          echo "--- /dev/kvm ---"
+          ls -l /dev/kvm || echo "KVM DEVICE MISSING"
+          echo "--- user / groups ---"
+          id
+          echo "--- VMX/SVM flag count ---"
+          grep -E -c '(vmx|svm)' /proc/cpuinfo || echo 0
+          echo "--- kvm group ---"
+          getent group kvm || echo "no kvm group"
+          test -e /dev/kvm || { echo "::error::/dev/kvm not available on this runner"; exit 1; }
+
       - name: Run Phase 1 smoke test on AVD
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -56,6 +68,7 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_2
+          disk-size: 2048M
           emulator-boot-timeout: 900
           disable-animations: true
           script: |
