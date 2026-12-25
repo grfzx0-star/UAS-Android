@@ -1,6 +1,9 @@
 # UAS-Android
 
-[![UAS Android](https://shields.io)](https://github.com)
+[![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)](https://developer.android.com/)
+[![Language](https://img.shields.io/badge/Language-Kotlin-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
+[![UI](https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?logo=jetpackcompose&logoColor=white)](https://developer.android.com/compose)
+[![Status](https://img.shields.io/badge/Status-Planning-blue)](https://github.com/grfzx0-star/UAS-Android)
 
 An offline-first Android application focused on privacy, simplicity, and local data management.
 
@@ -58,9 +61,13 @@ The initial version focuses on two core functions:
 
 ## More Projects & Technologies
 
-[![GitHub](https://shields.io)](https://github.com) [![Python AI](https://shields.io)](https://github.com) [![Color Instagram](https://shields.io)](https://github.com)
+[![GitHub](https://img.shields.io/badge/GitHub-grfzx0--star-181717?logo=github&logoColor=white)](https://github.com/grfzx0-star)
+[![Python AI](https://img.shields.io/badge/AI-Python_Projects-3776AB?logo=python&logoColor=white)](https://github.com/grfzx0-star)
+[![Color Instagram](https://img.shields.io/badge/Browser-Color_Instagram-E4405F?logo=googlechrome&logoColor=white)](https://github.com/grfzx0-star)
 
-[![COLORText](https://shields.io)](https://github.com) [![UAS Android](https://shields.io)](https://github.com) [![DriverMasterPro](https://shields.io)](https://github.com)
+[![COLORText](https://img.shields.io/badge/Windows-COLORText-0078D4?logo=windows&logoColor=white)](https://github.com/grfzx0-star)
+[![UAS Android](https://img.shields.io/badge/Android-UAS--Android-3DDC84?logo=android&logoColor=white)](https://github.com/grfzx0-star/UAS-Android)
+[![DriverMasterPro](https://img.shields.io/badge/Windows-DriverMasterPro-0078D4?logo=windows&logoColor=white)](https://github.com/grfzx0-star/DriverMasterPro)
 
 ---
 
