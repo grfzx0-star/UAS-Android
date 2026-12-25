@@ -61,6 +61,25 @@ jobs:
           getent group kvm || echo "no kvm group"
           test -e /dev/kvm || { echo "::error::/dev/kvm not available on this runner"; exit 1; }
 
+      - name: Free runner disk space
+        run: |
+          df -h /
+          # The emulator needs ~7.4 GB free for its userdata partition and the
+          # ubuntu-latest runner has ~7.2 GB after the SDK install. Remove
+          # tooling this job never uses (the APK is already built here).
+          sudo rm -rf \
+            /usr/share/dotnet \
+            /usr/local/lib/android/sdk/ndk \
+            /usr/local/lib/android/sdk/cmake \
+            /opt/ghc \
+            /usr/local/share/boost \
+            /opt/hostedtoolcache/CodeQL \
+            /usr/local/share/chromium
+          sudo find /usr/local/lib/android/sdk/system-images -mindepth 1 -maxdepth 1 -type d \
+            ! -name 'android-35' -exec rm -rf {} + 2>/dev/null || true
+          sudo apt-get clean
+          df -h /
+
       - name: Run Phase 1 smoke test on AVD
         uses: reactivecircus/android-emulator-runner@v2
         with:
