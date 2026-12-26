@@ -51,8 +51,10 @@ Privacy and security are core design principles:
 
 The initial version focuses on two core functions:
 
-1. Password generation.
-2. Password strength evaluation.
+### Initial Scope
+The initial version focuses on two core functions:
+1. **Password generation.**
+2. **Password strength evaluation.**
 
 Accent color selection provides basic interface personalization.
 
@@ -66,6 +68,7 @@ The initial Android project structure and first UI draft are on the feature bran
 
 ### Development Principles
 
+### Development Principles
 - Keep the initial scope small.
 - Prefer local processing.
 - Minimize external dependencies.
