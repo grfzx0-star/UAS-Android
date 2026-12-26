@@ -48,10 +48,6 @@ Privacy and security are core design principles:
 ## Project Scope & Status
 
 ### Initial Scope
-
-The initial version focuses on two core functions:
-
-### Initial Scope
 The initial version focuses on two core functions:
 1. **Password generation.**
 2. **Password strength evaluation.**
@@ -65,8 +61,6 @@ Additional functionality may be considered after the initial scope has been impl
 **Foundation implementation — build-verified (debug APK).**
 
 The initial Android project structure and first UI draft are on the feature branch. The debug APK build is verified by the Android CI workflow on GitHub Actions. Device/emulator verification remains pending.
-
-### Development Principles
 
 ### Development Principles
 - Keep the initial scope small.
