@@ -1,6 +1,11 @@
 package com.uas.android
 
+import android.content.ClipData
+import android.content.ClipDescription
+import android.content.ClipboardManager
+import android.os.Build
 import android.os.Bundle
+import android.os.PersistableBundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
@@ -24,8 +29,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -33,11 +40,20 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.uas.android.ui.theme.AccentPalette
 import com.uas.android.ui.theme.UasTheme
 import java.security.SecureRandom
+import kotlinx.coroutines.delay
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -62,6 +78,36 @@ private fun PasswordToolsScreen(selectedAccent: Int, onAccentSelected: (Int) -> 
     // Password values stay in composition memory and are not written to saved instance state.
     var generatedPassword by remember { mutableStateOf("") }
     var passwordToCheck by remember { mutableStateOf("") }
+
+    val context = LocalContext.current
+    val clipboardManager = remember(context) {
+        requireNotNull(context.getSystemService(ClipboardManager::class.java)) {
+            "ClipboardManager is unavailable"
+        }
+    }
+    var copiedPassword by remember { mutableStateOf("") }
+    var copyCount by remember { mutableIntStateOf(0) }
+    var passwordVisible by remember { mutableStateOf(false) }
+
+    // Clear the copied password from the shared clipboard after a short timeout.
+    // Note: this timer lives in the composition, so a configuration change cancels it.
+    LaunchedEffect(copyCount) {
+        if (copyCount == 0) return@LaunchedEffect
+        delay(CLIPBOARD_CLEAR_TIMEOUT_MS)
+        val current = clipboardManager.primaryClip
+            ?.takeIf { it.itemCount > 0 }
+            ?.getItemAt(0)
+            ?.coerceToText(context)
+            ?.toString()
+        if (copiedPassword.isNotEmpty() && current == copiedPassword) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                clipboardManager.clearPrimaryClip()
+            } else {
+                clipboardManager.setPrimaryClip(ClipData.newPlainText("", ""))
+            }
+        }
+        copiedPassword = ""
+    }
 
     Column(
         modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 28.dp),
@@ -101,11 +147,30 @@ private fun PasswordToolsScreen(selectedAccent: Int, onAccentSelected: (Int) -> 
                     Text("Generate password")
                 }
                 if (generatedPassword.isNotEmpty()) {
-                    Text(
-                        generatedPassword,
-                        style = MaterialTheme.typography.bodyLarge,
-                        modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background, RoundedCornerShape(8.dp)).padding(12.dp)
-                    )
+                    SelectionContainer {
+                        Text(
+                            generatedPassword,
+                            style = MaterialTheme.typography.bodyLarge,
+                            modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background, RoundedCornerShape(8.dp)).padding(12.dp)
+                        )
+                    }
+                    Button(
+                        onClick = {
+                            val clip = ClipData.newPlainText("password", generatedPassword)
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                                // Mark the clip as sensitive so clipboard previews do not show it.
+                                clip.description.extras = PersistableBundle().apply {
+                                    putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true)
+                                }
+                            }
+                            clipboardManager.setPrimaryClip(clip)
+                            copiedPassword = generatedPassword
+                            copyCount++
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text("Copy password")
+                    }
                 }
             }
         }
@@ -118,7 +183,15 @@ private fun PasswordToolsScreen(selectedAccent: Int, onAccentSelected: (Int) -> 
                     onValueChange = { passwordToCheck = it },
                     modifier = Modifier.fillMaxWidth(),
                     label = { Text("Enter a password to evaluate") },
-                    singleLine = true
+                    singleLine = true,
+                    // Password keyboard type keeps IME suggestions and learning disabled.
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                    visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                    trailingIcon = {
+                        TextButton(onClick = { passwordVisible = !passwordVisible }) {
+                            Text(if (passwordVisible) "Hide" else "Show")
+                        }
+                    }
                 )
                 if (passwordToCheck.isNotEmpty()) {
                     Text("Heuristic estimate: ${estimateStrength(passwordToCheck)}", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
@@ -129,6 +202,8 @@ private fun PasswordToolsScreen(selectedAccent: Int, onAccentSelected: (Int) -> 
         Spacer(modifier = Modifier.height(2.dp))
     }
 }
+
+private const val CLIPBOARD_CLEAR_TIMEOUT_MS = 30_000L
 
 private fun generatePassword(length: Int): String {
     val alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#%+=?"
