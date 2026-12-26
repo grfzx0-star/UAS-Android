@@ -25,7 +25,6 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -34,15 +33,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.uas.android.ui.theme.AccentPalette
+import com.uas.android.ui.theme.UasTheme
 import java.security.SecureRandom
-
-private val accentPalette = listOf(
-    Color(0xFF3157D5), Color(0xFF008577), Color(0xFF8A45B6),
-    Color(0xFFE05A36), Color(0xFFB04472), Color(0xFF394B59)
-)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -54,16 +49,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun PasswordToolsApp() {
     var selectedAccent by rememberSaveable { mutableIntStateOf(0) }
-    val accent = accentPalette[selectedAccent]
-    MaterialTheme(
-        colorScheme = lightColorScheme(
-            primary = accent,
-            secondary = accent,
-            tertiary = accent,
-            background = Color(0xFFF7F8FC),
-            surface = Color.White
-        )
-    ) {
+    UasTheme(accentIndex = selectedAccent) {
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             PasswordToolsScreen(selectedAccent) { selectedAccent = it }
         }
@@ -91,11 +77,11 @@ private fun PasswordToolsScreen(selectedAccent: Int, onAccentSelected: (Int) -> 
                 Text("Appearance", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                 Text("Choose an accent color", style = MaterialTheme.typography.bodySmall)
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    accentPalette.forEachIndexed { index, color ->
+                    AccentPalette.forEachIndexed { index, color ->
                         Surface(
                             modifier = Modifier.size(36.dp).border(
                                 width = if (selectedAccent == index) 3.dp else 1.dp,
-                                color = if (selectedAccent == index) MaterialTheme.colorScheme.onSurface else Color.LightGray,
+                                color = if (selectedAccent == index) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outlineVariant,
                                 shape = CircleShape
                             ).padding(3.dp).background(color, CircleShape).clickable { onAccentSelected(index) },
                             color = color,
