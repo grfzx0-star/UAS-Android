@@ -1,52 +1,75 @@
 # UAS-Android
 
-![Status](https://img.shields.io/badge/Status-Foundation--In--Progress-blue?style=flat)
-![Platform](https://img.shields.io/badge/Platform-Android-green?style=flat)
-![Language](https://img.shields.io/badge/Language-Kotlin-purple?style=flat)
-![UI](https://img.shields.io/badge/UI-Jetpack_Compose-orange?style=flat)
-![Operation](https://img.shields.io/badge/Operation-Offline--First-lightgrey?style=flat)
-![License](https://img.shields.io/badge/License-TBD-lightgrey?style=flat)
+[![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)](https://developer.android.com/)
+[![Language](https://img.shields.io/badge/Language-Kotlin-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
+[![UI](https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?logo=jetpackcompose&logoColor=white)](https://developer.android.com/compose)
+[![Status](https://img.shields.io/badge/Status-Planning-blue)](https://github.com/grfzx0-star/UAS-Android)
+
+An offline-first Android application focused on privacy, simplicity, and local data management.
+
+The project aims to provide practical password utilities through a lightweight and easy-to-use Android interface.
+
+---
 
 ## Overview
 
-An offline-first Android application focused on privacy, simplicity, and local password utilities.
+### Initial Features
+- **Password Generator** – Generate strong and customizable passwords.
+- **Password Strength Checker** – Evaluate password strength.
+- **Offline-First Operation** – Designed to work without an internet connection.
+- **Local-Only Approach** – No external API dependency.
 
-## Initial Features
+### Technology Stack
+- **Kotlin**
+- **Jetpack Compose**
+- **Android SDK**
 
-- **Password Generator** — Generate passwords locally using `SecureRandom`.
-- **Password Strength Checker** — Provide a simple local heuristic estimate.
-- **Accent Color Selection** — Choose from a built-in palette to personalize the interface.
-- **Offline-First Operation** — No network permission or external API is required by the initial app.
-- **No Password Vault** — The initial version does not persist entered or generated passwords.
-
-## Technology Stack
-
-- Kotlin
-- Jetpack Compose
-- Android SDK
-- Gradle Kotlin DSL
+---
 
 ## Privacy & Security
 
-- Password generation and evaluation run locally.
-- No cloud dependency or external API.
-- No password persistence in the initial version.
-- Strength feedback is heuristic and is not a security guarantee.
-- Security requirements must be reviewed before sensitive-data storage is introduced.
+Privacy and security are core design principles:
+- Offline-first architecture.
+- No cloud dependency.
+- No external API dependency in the initial scope.
+- No real password storage in the initial version.
+- Security requirements will be defined before introducing sensitive-data storage.
 
-## Project Status
+---
 
-**Foundation implementation — not yet build-verified.**
+## Project Scope & Status
 
-The initial Android project structure and first UI draft are on the feature branch. Build and device verification remain pending.
+### Initial Scope
+The initial version focuses on two core functions:
+1. **Password generation.**
+2. **Password strength evaluation.**
 
-## Development Principles
+*Additional functionality may be considered after the initial scope has been implemented and verified.*
 
+### Current Status
+> **Planning — Specification Under Review**  
+> *Implementation has not yet been verified.*
+
+### Development Principles
 - Keep the initial scope small.
 - Prefer local processing.
 - Minimize external dependencies.
-- Verify each stage before merging.
-- Do not merge this feature branch into `main` without review.
+- Prioritize privacy and security.
+- Verify each development stage before moving forward.
+
+---
+
+## More Projects & Technologies
+
+[![GitHub](https://img.shields.io/badge/GitHub-grfzx0--star-181717?logo=github&logoColor=white)](https://github.com/grfzx0-star)
+[![Python AI](https://img.shields.io/badge/AI-Python_Projects-3776AB?logo=python&logoColor=white)](https://github.com/grfzx0-star)
+[![Color Instagram](https://img.shields.io/badge/Browser-Color_Instagram-E4405F?logo=googlechrome&logoColor=white)](https://github.com/grfzx0-star)
+
+[![COLORText](https://img.shields.io/badge/Windows-COLORText-0078D4?logo=windows&logoColor=white)](https://github.com/grfzx0-star)
+[![UAS Android](https://img.shields.io/badge/Android-UAS--Android-3DDC84?logo=android&logoColor=white)](https://github.com/grfzx0-star/UAS-Android)
+[![DriverMasterPro](https://img.shields.io/badge/Windows-DriverMasterPro-0078D4?logo=windows&logoColor=white)](https://github.com/grfzx0-star/DriverMasterPro)
+
+---
 
 ## License
 
@@ -54,4 +77,4 @@ To be determined.
 
 ---
 
-Privacy-focused. Offline-first. Simple by design.
+*Privacy-focused. Offline-first. Simple by design.*
