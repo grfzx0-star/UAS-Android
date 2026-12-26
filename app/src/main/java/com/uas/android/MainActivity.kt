@@ -14,9 +14,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -35,7 +40,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import java.security.SecureRandom
 
@@ -43,6 +55,9 @@ private val accentPalette = listOf(
     Color(0xFF3157D5), Color(0xFF008577), Color(0xFF8A45B6),
     Color(0xFFE05A36), Color(0xFFB04472), Color(0xFF394B59)
 )
+
+// Labels used by screen readers (TalkBack) for the accent swatches.
+private val accentLabels = listOf("Blue", "Teal", "Purple", "Orange", "Rose", "Slate")
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -77,8 +92,15 @@ private fun PasswordToolsScreen(selectedAccent: Int, onAccentSelected: (Int) -> 
     var generatedPassword by remember { mutableStateOf("") }
     var passwordToCheck by remember { mutableStateOf("") }
 
+    val clipboard = LocalClipboardManager.current
+
     Column(
-        modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 28.dp),
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            // targetSdk 35 lays out edge-to-edge, so keep content clear of system bars and cutouts.
+            .safeDrawingPadding()
+            .padding(horizontal = 20.dp, vertical = 28.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -92,12 +114,23 @@ private fun PasswordToolsScreen(selectedAccent: Int, onAccentSelected: (Int) -> 
                 Text("Choose an accent color", style = MaterialTheme.typography.bodySmall)
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     accentPalette.forEachIndexed { index, color ->
+                        val isSelected = selectedAccent == index
+                        val label = accentLabels.getOrElse(index) { "Accent ${index + 1}" }
                         Surface(
-                            modifier = Modifier.size(36.dp).border(
-                                width = if (selectedAccent == index) 3.dp else 1.dp,
-                                color = if (selectedAccent == index) MaterialTheme.colorScheme.onSurface else Color.LightGray,
-                                shape = CircleShape
-                            ).padding(3.dp).background(color, CircleShape).clickable { onAccentSelected(index) },
+                            modifier = Modifier
+                                .size(36.dp)
+                                .semantics {
+                                    contentDescription = "$label accent color"
+                                    selected = isSelected
+                                }
+                                .border(
+                                    width = if (isSelected) 3.dp else 1.dp,
+                                    color = if (isSelected) MaterialTheme.colorScheme.onSurface else Color.LightGray,
+                                    shape = CircleShape
+                                )
+                                .padding(3.dp)
+                                .background(color, CircleShape)
+                                .clickable(role = Role.RadioButton) { onAccentSelected(index) },
                             color = color,
                             shape = CircleShape
                         ) {}
@@ -115,11 +148,19 @@ private fun PasswordToolsScreen(selectedAccent: Int, onAccentSelected: (Int) -> 
                     Text("Generate password")
                 }
                 if (generatedPassword.isNotEmpty()) {
-                    Text(
-                        generatedPassword,
-                        style = MaterialTheme.typography.bodyLarge,
-                        modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background, RoundedCornerShape(8.dp)).padding(12.dp)
-                    )
+                    SelectionContainer {
+                        Text(
+                            generatedPassword,
+                            style = MaterialTheme.typography.bodyLarge,
+                            modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background, RoundedCornerShape(8.dp)).padding(12.dp)
+                        )
+                    }
+                    Button(
+                        onClick = { clipboard.setText(AnnotatedString(generatedPassword)) },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text("Copy password")
+                    }
                 }
             }
         }
@@ -132,7 +173,9 @@ private fun PasswordToolsScreen(selectedAccent: Int, onAccentSelected: (Int) -> 
                     onValueChange = { passwordToCheck = it },
                     modifier = Modifier.fillMaxWidth(),
                     label = { Text("Enter a password to evaluate") },
-                    singleLine = true
+                    singleLine = true,
+                    // Password keyboard type keeps IME suggestions and learning disabled.
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)
                 )
                 if (passwordToCheck.isNotEmpty()) {
                     Text("Heuristic estimate: ${estimateStrength(passwordToCheck)}", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
@@ -144,10 +187,27 @@ private fun PasswordToolsScreen(selectedAccent: Int, onAccentSelected: (Int) -> 
     }
 }
 
+private const val LOWER_CHARS = "abcdefghijkmnopqrstuvwxyz"
+private const val UPPER_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ"
+private const val DIGIT_CHARS = "23456789"
+private const val SYMBOL_CHARS = "!@#%+=?"
+
 private fun generatePassword(length: Int): String {
-    val alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#%+=?"
     val random = SecureRandom()
-    return buildString(length) { repeat(length) { append(alphabet[random.nextInt(alphabet.length)]) } }
+    val classes = listOf(LOWER_CHARS, UPPER_CHARS, DIGIT_CHARS, SYMBOL_CHARS)
+    val chars = ArrayList<Char>(length)
+    // Guarantee at least one character from every required character class.
+    classes.forEach { chars.add(it[random.nextInt(it.length)]) }
+    val alphabet = classes.joinToString("")
+    while (chars.size < length) chars.add(alphabet[random.nextInt(alphabet.length)])
+    // Fisher-Yates shuffle so the guaranteed characters are not at fixed positions.
+    for (i in chars.lastIndex downTo 1) {
+        val j = random.nextInt(i + 1)
+        val swap = chars[i]
+        chars[i] = chars[j]
+        chars[j] = swap
+    }
+    return chars.joinToString("")
 }
 
 private fun estimateStrength(password: String): String {

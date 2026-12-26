@@ -62,9 +62,9 @@ Additional functionality may be considered after the initial scope has been impl
 
 ### Current Status
 
-**Foundation implementation — not yet build-verified.**
+**Foundation implementation — build-verified (debug APK).**
 
-The initial Android project structure and first UI draft are on the feature branch. Build and device verification remain pending.
+The initial Android project structure and first UI draft are on the feature branch. The debug APK build is verified by the Android CI workflow on GitHub Actions. Device/emulator verification remains pending.
 
 ### Development Principles
 
