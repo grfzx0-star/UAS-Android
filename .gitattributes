@@ -1,0 +1,29 @@
+# Normalize text files to LF in the repository, checkout native
+* text=auto
+
+# Gradle wrapper scripts: keep LF on every platform
+gradlew text eol=lf
+*.sh text eol=lf
+gradlew.bat text eol=crlf
+*.bat text eol=crlf
+
+# Source / config
+*.kt text
+*.kts text
+*.xml text
+*.md text
+*.yml text
+*.yaml text
+*.properties text
+*.pro text
+
+# Binary assets: never convert or diff
+*.jar binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.zip binary
+*.apk binary
+*.docx binary

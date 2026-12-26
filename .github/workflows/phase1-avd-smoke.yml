@@ -1,0 +1,104 @@
+name: Phase 1 AVD Smoke Test
+
+on:
+  push:
+    branches:
+      - test/phase1-avd-smoke
+  pull_request:
+    branches:
+      - feat/initial-android-foundation
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  avd-smoke:
+    name: Build and verify on Android Emulator
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Install Android 35 SDK packages
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Build debug APK
+        run: gradle --no-daemon :app:assembleDebug
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Verify KVM availability
+        run: |
+          echo "--- /dev/kvm ---"
+          ls -l /dev/kvm || echo "KVM DEVICE MISSING"
+          echo "--- user / groups ---"
+          id
+          echo "--- VMX/SVM flag count ---"
+          grep -E -c '(vmx|svm)' /proc/cpuinfo || echo 0
+          echo "--- kvm group ---"
+          getent group kvm || echo "no kvm group"
+          test -e /dev/kvm || { echo "::error::/dev/kvm not available on this runner"; exit 1; }
+
+      - name: Free runner disk space
+        run: |
+          df -h /
+          # The emulator needs ~7.4 GB free for its userdata partition and the
+          # ubuntu-latest runner has ~7.2 GB after the SDK install. Remove
+          # tooling this job never uses (the APK is already built here).
+          sudo rm -rf \
+            /usr/share/dotnet \
+            /usr/local/lib/android/sdk/ndk \
+            /usr/local/lib/android/sdk/cmake \
+            /opt/ghc \
+            /usr/local/share/boost \
+            /opt/hostedtoolcache/CodeQL \
+            /usr/local/share/chromium
+          sudo find /usr/local/lib/android/sdk/system-images -mindepth 1 -maxdepth 1 -type d \
+            ! -name 'android-35' -exec rm -rf {} + 2>/dev/null || true
+          sudo apt-get clean
+          df -h /
+
+      - name: Run Phase 1 smoke test on AVD
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disk-size: 2048M
+          emulator-boot-timeout: 900
+          disable-animations: true
+          script: bash .github/scripts/verify_phase1_smoke.sh
+
+      - name: Upload AVD evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: uas-phase1-avd-evidence
+          path: |
+            artifacts/**
+            app/build/outputs/apk/debug/*.apk
+          if-no-files-found: warn
+          retention-days: 7
