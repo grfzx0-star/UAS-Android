@@ -1,11 +1,6 @@
 # UAS-Android
 
-![Status](https://img.shields.io/badge/Status-Foundation--In--Progress-blue?style=flat)
-![Platform](https://img.shields.io/badge/Platform-Android-green?style=flat)
-![Language](https://img.shields.io/badge/Language-Kotlin-purple?style=flat)
-![UI](https://img.shields.io/badge/UI-Jetpack_Compose-orange?style=flat)
-![Operation](https://img.shields.io/badge/Operation-Offline--First-lightgrey?style=flat)
-![License](https://img.shields.io/badge/License-TBD-lightgrey?style=flat)
+[![GitHub Repo](https://img.shields.io/badge/github-repo-blue?logo=github)](https://github.com/grfzx0-star/UAS-Android)
 
 An offline-first Android application focused on privacy, simplicity, and local password utilities.
 
@@ -73,14 +68,6 @@ The initial Android project structure and first UI draft are on the feature bran
 ---
 
 ## More Projects & Technologies
-
-[![GitHub](https://img.shields.io/badge/GitHub-grfzx0--star-181717?logo=github&logoColor=white)](https://github.com/grfzx0-star)
-[![Python AI](https://img.shields.io/badge/AI-Python_Projects-3776AB?logo=python&logoColor=white)](https://github.com/grfzx0-star)
-[![Color Instagram](https://img.shields.io/badge/Browser-Color_Instagram-E4405F?logo=googlechrome&logoColor=white)](https://github.com/grfzx0-star)
-
-[![COLORText](https://img.shields.io/badge/Windows-COLORText-0078D4?logo=windows&logoColor=white)](https://github.com/grfzx0-star)
-[![UAS Android](https://img.shields.io/badge/Android-UAS--Android-3DDC84?logo=android&logoColor=white)](https://github.com/grfzx0-star/UAS-Android)
-[![DriverMasterPro](https://img.shields.io/badge/Windows-DriverMasterPro-0078D4?logo=windows&logoColor=white)](https://github.com/grfzx0-star/DriverMasterPro)
 
 ---
 
