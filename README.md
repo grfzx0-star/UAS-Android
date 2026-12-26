@@ -1,9 +1,10 @@
 # UAS-Android
 
 ![Status](https://img.shields.io/badge/Status-Foundation--In--Progress-blue?style=flat)
-![Platform](https://img.shields.io/badge/Platform-Android-green?style=flat)
-![Language](https://img.shields.io/badge/Language-Kotlin-purple?style=flat)
-![UI](https://img.shields.io/badge/UI-Jetpack_Compose-orange?style=flat)
+![Android](https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&logoColor=white)
+![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-4285F4?logo=jetpackcompose&logoColor=white)
+![Gradle](https://img.shields.io/badge/Gradle-02303A?logo=gradle&logoColor=white)
 ![Operation](https://img.shields.io/badge/Operation-Offline--First-lightgrey?style=flat)
 ![License](https://img.shields.io/badge/License-TBD-lightgrey?style=flat)
 
