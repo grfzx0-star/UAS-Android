@@ -1,5 +1,7 @@
 # UAS-Android
 
+![Project identity](assets/repository-identity.svg)
+
 ![Status](https://img.shields.io/badge/Status-Foundation--In--Progress-blue?style=flat)
 ![Platform](https://img.shields.io/badge/Platform-Android-green?style=flat)
 ![Language](https://img.shields.io/badge/Language-Kotlin-purple?style=flat)
